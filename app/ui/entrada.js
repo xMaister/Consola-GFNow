@@ -18,10 +18,11 @@ const TECLAS = {
 };
 
 export class Entrada {
-  constructor(alAccion, { alTecla, alUsoMando } = {}) {
+  // alDispositivo('mando' | 'teclado'): avisa de qué se está usando, para adaptar la ayuda
+  constructor(alAccion, { alTecla, alDispositivo } = {}) {
     this.alAccion = alAccion;
     this.alTecla = alTecla; // devuelve true si la tecla se ha consumido (p. ej. teclado en pantalla)
-    this.alUsoMando = alUsoMando;
+    this.alDispositivo = alDispositivo;
     this.pulsado = new Map(); // accion -> { desde, siguiente }
     window.addEventListener('keydown', (e) => this.tecla(e));
     window.addEventListener('gamepadconnected', () => this.bucle());
@@ -33,7 +34,7 @@ export class Entrada {
     const a = TECLAS[e.key];
     if (!a) return;
     e.preventDefault();
-    this.alUsoMando?.();
+    this.alDispositivo?.('teclado');
     this.alAccion(a, { repetida: e.repeat });
   }
 
@@ -65,7 +66,7 @@ export class Entrada {
       const p = this.pulsado.get(a);
       if (!p) {
         this.pulsado.set(a, { siguiente: t + ESPERA_INICIAL });
-        this.alUsoMando?.();
+        this.alDispositivo?.('mando');
         this.alAccion(a, { repetida: false });
       } else if (REPETIBLES.has(a) && t >= p.siguiente) {
         p.siguiente = t + REPETICION;

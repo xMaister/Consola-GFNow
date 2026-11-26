@@ -34,11 +34,14 @@ Nada de esto cambia ajustes de Windows.
 |---|---|---|---|
 | Moverse | Cruceta o stick izquierdo | Flechas | Pasar por encima / rueda |
 | Entrar / elegir | **A** | Enter o Espacio | Clic |
-| Volver | **B** | Esc o Retroceso | Clic derecho |
+| Volver | **B** | Esc o Retroceso | Botón «‹ Volver» de arriba, clic derecho o botón lateral «atrás» del ratón |
 | Ajustes y sistema | **≡** (Menú) o ⧉ (Vista) | `M` o `F1` | Engranaje de arriba |
 | Favorito | **Y** | `F` | Corazón en la ficha |
+| Cerrar un menú o ventana | **B** | Esc | Clic fuera de él |
 | Saltar 5 juegos | **LB / RB** | Re Pág / Av Pág | — |
 | Borrar letra (teclado en pantalla) | **X** | Retroceso | — |
+
+Puedes mezclarlos cuando quieras: la consola se da cuenta de qué estás usando y la ayuda de abajo cambia sola (botones del mando, teclas o clics). Al usar el mando o el teclado el puntero se esconde, y reaparece en cuanto mueves el ratón.
 
 Secciones del inicio: **Recientes** (carátulas grandes), **Favoritos** (formato apaisado) y **Todos los juegos**. Con **A** se abre la ficha: fondo grande, logo, descripción, género, año, **Jugar**, ♥ (favorito) y ••• (corregir datos).
 

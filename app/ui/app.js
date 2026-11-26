@@ -88,13 +88,28 @@ function cerrar(capa = arriba()) {
   pintarAyuda();
 }
 
+// La ayuda de abajo cambia según lo que estés usando: mando, teclado o ratón
+const AYUDA_SEGUN = {
+  teclado: { A: 'Enter', B: 'Esc', Y: 'F', X: 'Retroceso', '≡': 'M' },
+  raton: { A: 'Clic', B: 'Clic derecho', Y: 'F', X: 'Retroceso', '≡': 'M' },
+};
+let dispositivo = 'mando';
+
+function usarDispositivo(d) {
+  if (d === dispositivo) return;
+  dispositivo = d;
+  document.body.dataset.dispositivo = d;
+  pintarAyuda();
+}
+
 function pintarAyuda() {
   const c = arriba();
   const nodo = $('ayuda');
   nodo.replaceChildren();
+  document.body.classList.toggle('con-capas', pila.length > 1);
   for (const [boton, texto] of c?.ayuda?.() || []) {
     const s = el('span');
-    s.append(el('span', 'glifo', boton), document.createTextNode(texto));
+    s.append(el('span', 'glifo', AYUDA_SEGUN[dispositivo]?.[boton] ?? boton), document.createTextNode(texto));
     nodo.append(s);
   }
 }
@@ -706,24 +721,45 @@ new Entrada((accion) => {
   arriba()?.accion(accion);
 }, {
   alTecla: (e) => (arriba() === teclado ? teclado.tecla(e) : false),
-  alUsoMando: ocultarCursor,
+  alDispositivo: (d) => { ocultarCursor(); usarDispositivo(d); },
 });
 
-document.addEventListener('mousemove', () => {
+function objetivo(e) { return e.target.closest('[data-foco], .tile'); }
+
+function enfocarConRaton(nodo) {
+  const n = nodo?.closest?.('[data-foco], .tile');
+  if (!n) return;
+  const c = arriba();
+  if (c === inicio) inicio.enfocarElemento(n);
+  else if (c.raiz?.contains(n)) c.enfocar(n);
+}
+
+// Un pequeño temblor del ratón no cuenta: hay que moverlo de verdad
+let recorrido = 0;
+let ultimoPunto = null;
+document.addEventListener('mousemove', (e) => {
+  if (ultimoPunto) recorrido += Math.abs(e.screenX - ultimoPunto[0]) + Math.abs(e.screenY - ultimoPunto[1]);
+  ultimoPunto = [e.screenX, e.screenY];
+  const oculto = document.body.classList.contains('sin-cursor');
+  if (oculto && recorrido < 12) return;
+  recorrido = 0;
   document.body.classList.remove('sin-cursor');
+  usarDispositivo('raton');
+  if (oculto) enfocarConRaton(document.elementFromPoint(e.clientX, e.clientY));
   clearTimeout(temporizadorCursor);
   const s = E.ajustes.ocultarCursorSegundos ?? 3;
   if (s > 0) temporizadorCursor = setTimeout(ocultarCursor, s * 1000);
 });
 
-function objetivo(e) { return e.target.closest('[data-foco], .tile'); }
-
 document.addEventListener('mouseover', (e) => {
-  const n = objetivo(e);
-  if (!n || document.body.classList.contains('sin-cursor')) return;
-  const c = arriba();
-  if (c === inicio) inicio.enfocarElemento(n);
-  else if (c.raiz?.contains(n)) c.enfocar(n);
+  if (document.body.classList.contains('sin-cursor')) return;
+  enfocarConRaton(e.target);
+});
+
+// Botón "Volver" visible al usar el ratón, y botón lateral "atrás" del ratón
+$('volver').addEventListener('click', (e) => { e.stopPropagation(); arriba()?.accion('atras'); });
+document.addEventListener('mouseup', (e) => {
+  if (e.button === 3) { e.preventDefault(); usarDispositivo('raton'); arriba()?.accion('atras'); }
 });
 
 document.addEventListener('click', (e) => {

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' consola:; img-src 'self' consola: https: data:; style-src 'self' 'unsafe-inline'; font-src 'self' consola:; script-src 'self' consola:">
+  <title>Cargando</title>
+  <link rel="stylesheet" href="carga.css">
+</head>
+<body>
+  <div class="escena" id="escena">
+    <div class="fondo"><img id="img" alt=""></div>
+    <div class="velo"></div>
+    <main class="centro">
+      <div class="marca">
+        <img id="logo" class="logo" alt="" hidden>
+        <h1 id="titulo" class="titulo"></h1>
+      </div>
+      <div class="barra" aria-hidden="true"><div class="relleno" id="relleno"></div><div class="punta" id="punta"></div></div>
+      <p id="estado" class="estado"></p>
+    </main>
+  </div>
+  <div id="prueba" class="prueba" hidden></div>
+  <script type="module" src="carga.js"></script>
+</body>
+</html>

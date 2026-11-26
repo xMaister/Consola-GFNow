@@ -1,0 +1,6 @@
+{
+  "_ayuda": "Copia este archivo como claves.json (en esta misma carpeta) y rellena las claves que tengas. Todas son opcionales. claves.json no se sube a git.",
+  "steamgriddb": "",
+  "igdbClientId": "",
+  "igdbClientSecret": ""
+}

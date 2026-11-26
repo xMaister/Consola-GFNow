@@ -1,0 +1,4 @@
+# Detector de la pantalla de carga (Fase 2)
+numpy>=1.26
+mss>=9.0
+Pillow>=10.0

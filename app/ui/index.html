@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' consola:; img-src 'self' consola: https: data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self' consola:; script-src 'self' consola:; connect-src 'self' consola:">
+  <title>Consola</title>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <div id="fondo" aria-hidden="true">
+    <img class="fondo-capa" alt="">
+    <img class="fondo-capa" alt="">
+    <div class="fondo-velo"></div>
+  </div>
+
+  <header class="barra">
+    <span id="progreso" class="progreso" hidden></span>
+    <button class="barra-icono" data-accion="ajustes" aria-label="Ajustes">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg>
+    </button>
+    <span class="reloj">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+      <time id="hora" class="hora"></time>
+    </span>
+  </header>
+
+  <main id="inicio" class="inicio">
+    <div id="estantes" class="estantes">
+      <div id="estantes-contenido" class="estantes-contenido"></div>
+    </div>
+
+    <section id="vacio" class="vacio" hidden>
+      <h1>Añade tu primer juego</h1>
+      <p>En GeForce NOW, abre un juego y elige «Crear acceso directo». Después mueve ese acceso directo a esta carpeta:</p>
+      <p id="vacio-carpeta" class="vacio-carpeta"></p>
+      <p class="vacio-nota">La consola lo detecta sola y busca la carátula, el fondo y la descripción.</p>
+      <div class="botonera">
+        <button class="boton" data-foco data-accion="abrir-accesos">Abrir la carpeta</button>
+        <button class="boton" data-foco data-accion="reescanear">Buscar de nuevo</button>
+      </div>
+    </section>
+  </main>
+
+  <section id="ficha" class="ficha" hidden>
+    <div class="ficha-fondo"><img id="ficha-img" alt=""></div>
+    <div class="ficha-contenido">
+      <div class="ficha-marca">
+        <img id="ficha-logo" class="ficha-logo" alt="" hidden>
+        <h1 id="ficha-titulo" class="titulo-espaciado"></h1>
+      </div>
+      <p id="ficha-desc" class="ficha-desc"></p>
+      <p id="ficha-meta" class="ficha-meta"></p>
+      <div class="botonera ficha-botones">
+        <button class="boton boton-jugar" data-foco data-accion="jugar">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg>
+          <span>Jugar</span>
+        </button>
+        <button class="boton-redondo" data-foco data-accion="favorito" id="ficha-fav" data-etiqueta="Añadir a favoritos" aria-label="Favorito">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.3s-7.8-4.6-7.8-10.4A4.4 4.4 0 0 1 12 7.2a4.4 4.4 0 0 1 7.8 2.7c0 5.8-7.8 10.4-7.8 10.4Z"/></svg>
+        </button>
+        <button class="boton-redondo" data-foco data-accion="corregir" data-etiqueta="Corregir datos" aria-label="Más opciones">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="18.5" cy="12" r="1.9"/></svg>
+        </button>
+      </div>
+      <p id="ficha-nota" class="ficha-nota"></p>
+    </div>
+  </section>
+
+  <aside id="ajustes" class="panel-lateral" hidden>
+    <div class="panel-lateral-interior">
+      <h2 class="panel-titulo">Ajustes</h2>
+      <div id="ajustes-lista" class="lista"></div>
+      <p id="ajustes-estado" class="panel-estado"></p>
+    </div>
+  </aside>
+
+  <section id="corregir" class="modal" hidden>
+    <div class="modal-caja modal-ancha">
+      <h2 class="modal-titulo">Corregir datos</h2>
+      <p id="corregir-actual" class="modal-texto"></p>
+      <div class="botonera" id="corregir-acciones">
+        <button class="boton" data-foco data-accion="buscar-otro">Buscar con otro nombre</button>
+        <button class="boton" data-foco data-accion="solo-locales">Usar solo mis imágenes</button>
+        <button class="boton" data-foco data-accion="automatico">Volver a la búsqueda automática</button>
+      </div>
+      <p id="corregir-busqueda" class="modal-subtitulo"></p>
+      <div id="corregir-lista" class="resultados"></div>
+    </div>
+  </section>
+
+  <section id="teclado" class="modal" hidden>
+    <div class="modal-caja">
+      <h2 class="modal-titulo">Buscar con otro nombre</h2>
+      <div id="teclado-texto" class="teclado-texto"></div>
+      <div id="teclado-teclas" class="teclado-teclas"></div>
+    </div>
+  </section>
+
+  <section id="confirmar" class="modal" hidden>
+    <div class="modal-caja modal-estrecha">
+      <h2 id="confirmar-titulo" class="modal-titulo"></h2>
+      <p id="confirmar-texto" class="modal-texto"></p>
+      <div class="botonera" id="confirmar-botones"></div>
+    </div>
+  </section>
+
+  <div id="avisos" class="avisos" aria-live="polite"></div>
+  <footer id="ayuda" class="ayuda"></footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

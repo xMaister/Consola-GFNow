@@ -1,0 +1,14 @@
+Imágenes propias (opcional). Tienen prioridad sobre las que se descargan.
+
+Crea una carpeta con el MISMO nombre que el acceso directo del juego y mete dentro:
+  portada.jpg   -> carátula vertical (proporción 2:3, por ejemplo 600x900)
+  fondo.jpg     -> imagen de fondo grande y horizontal (por ejemplo 1920x1080 o más)
+  logo.png      -> logo del juego con fondo transparente
+
+Ejemplo:
+  imagenes\Cyberpunk 2077\portada.jpg
+  imagenes\Cyberpunk 2077\fondo.jpg
+  imagenes\Cyberpunk 2077\logo.png
+
+Valen .jpg, .jpeg, .png y .webp. No hace falta poner las tres.
+Después, en la consola: menú (botón ≡) > "Actualizar carátulas y datos".

@@ -1,0 +1,10 @@
+# Opcional: lectura de texto con el OCR que ya trae Windows 10/11 (Windows.Media.Ocr).
+# Permite reconocer "cola", "error", "Steam"... en la pantalla. Si falla la instalación,
+# la consola funciona igual con el resto de señales.
+winrt-runtime>=2.0
+winrt-Windows.Foundation>=2.0
+winrt-Windows.Foundation.Collections>=2.0
+winrt-Windows.Globalization>=2.0
+winrt-Windows.Graphics.Imaging>=2.0
+winrt-Windows.Media.Ocr>=2.0
+winrt-Windows.Storage.Streams>=2.0

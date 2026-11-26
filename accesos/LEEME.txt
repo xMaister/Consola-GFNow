@@ -1,0 +1,3 @@
+Pon aquí los accesos directos de GeForce NOW (los que crea la app de GeForce NOW
+en el escritorio con "Crear acceso directo"). La consola los importa sola.
+El nombre del archivo es el nombre que verás en la consola: puedes renombrarlo.

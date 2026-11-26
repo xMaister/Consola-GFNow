@@ -1,0 +1,8 @@
+{
+  "_ayuda": "Correcciones a mano. La clave es el nombre del acceso directo (sin .lnk). Campos posibles: nombre, steamAppId, buscarComo, igdbId, steamGridDbId, descripcion, genero, anio, soloImagenesLocales. Ejemplo debajo (puedes borrarlo).",
+  "Ejemplo de juego": {
+    "nombre": "Nombre que quiero ver",
+    "steamAppId": 1091500,
+    "anio": 2020
+  }
+}

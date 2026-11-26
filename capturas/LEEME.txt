@@ -1,0 +1,12 @@
+Capturas de referencia para el detector de la pantalla de carga (opcional, pero
+mejora mucho la fiabilidad). Haz capturas a pantalla completa (tecla Impr Pant o
+Win+Mayús+S) y guárdalas como .png o .jpg en la subcarpeta que corresponda:
+
+  referencia\gfn_carga   pantalla de carga de GeForce NOW
+  referencia\cola        GeForce NOW mostrando la cola de espera
+  referencia\error       mensajes de error de GeForce NOW
+  referencia\steam       Steam dentro de la sesión (inicio, biblioteca, ficha, pantalla gris)
+  referencia\juego       el juego ya en marcha (menú principal, partida...)
+
+Truco: con "guardarCapturasDepuracion" activado, la consola guarda sola capturas
+de cada partida en datos\depuracion. Puedes copiar las que quieras desde ahí.

@@ -1,0 +1,14 @@
+{
+  "name": "consola-gfnow",
+  "version": "0.2.0",
+  "description": "Lanzador tipo consola para jugar con GeForce NOW en Windows",
+  "main": "app/main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "ventana": "electron . --ventana"
+  },
+  "devDependencies": {
+    "electron": "~45.5.0"
+  }
+}

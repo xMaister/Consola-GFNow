@@ -1,0 +1,61 @@
+{
+  "_ayuda": "Configuración de la consola. Edítala con el Bloc de notas y guarda. Los cambios se aplican al volver a abrir la consola. Las rutas pueden ser relativas a la carpeta del proyecto o completas, por ejemplo C:\\\\Users\\\\Yo\\\\Desktop\\\\Juegos (fíjate en las barras dobles).",
+
+  "carpetaAccesos": "accesos",
+  "carpetaImagenes": "imagenes",
+
+  "pantalla": {
+    "pantallaCompleta": true,
+    "ocultarCursorSegundos": 3
+  },
+
+  "sonidos": {
+    "activados": false,
+    "volumen": 0.5
+  },
+
+  "sistema": {
+    "permitirApagarPC": true
+  },
+
+  "metadatos": {
+    "buscarEnInternet": true,
+    "idiomaSteam": "spanish",
+    "paisSteam": "ES",
+    "_prioridadImagenes": "Orden en el que se buscan las imágenes. 'local' es tu carpeta de imágenes.",
+    "prioridadImagenes": ["local", "steam", "steamgriddb", "igdb"]
+  },
+
+  "pantallaDeCarga": {
+    "activada": true,
+    "_tiempoMaximoSegundos": "Si pasa este tiempo sin detectar el juego, se quita la pantalla de carga.",
+    "tiempoMaximoSegundos": 180,
+    "_sinDetectorSegundos": "Si el detector no está instalado, la pantalla de carga se quita pasado este tiempo.",
+    "sinDetectorSegundos": 40,
+    "volverAlLanzadorAlTerminar": true
+  },
+
+  "deteccion": {
+    "intervaloMs": 700,
+    "minimoSegundos": 8,
+    "segundosEstables": 4,
+    "segundosEstablesSinMovimiento": 12,
+    "maxSegundosEnSteam": 45,
+    "maxSegundosEnAppGFN": 120,
+    "maxSegundosSinGFN": 30,
+    "metodoCaptura": "mss",
+    "usarOCR": true,
+    "umbralReferencias": 0.86,
+    "guardarCapturasDepuracion": true,
+    "procesosAppGFN": ["GeForceNOW.exe"],
+    "procesosStreamer": ["GeForceNOWStreamer.exe"],
+    "titulosStreamer": ["on GeForce NOW", "en GeForce NOW"],
+    "palabras": {
+      "cola": ["en cola", "posicion en la cola", "posicion en cola", "tiempo de espera", "in queue", "position in queue", "queue position", "estimated wait", "lista de espera"],
+      "error": ["codigo de error", "error code", "algo ha ido mal", "algo salio mal", "something went wrong", "no se ha podido", "no se pudo", "unable to", "se ha perdido la conexion", "connection lost", "sesion finalizada", "session ended"],
+      "atencion": ["iniciar sesion", "inicia sesion", "sign in", "log in", "conectar cuenta", "vincular cuenta", "link account", "sincronizar cuenta"],
+      "carga": ["cargando", "loading", "preparando", "preparing", "conectando", "connecting", "configurando", "setting up", "iniciando", "starting", "sincronizando", "syncing", "optimizando", "optimizing"],
+      "steam": ["biblioteca", "library", "tienda", "store", "comunidad", "community", "steam", "amigos", "friends"]
+    }
+  }
+}

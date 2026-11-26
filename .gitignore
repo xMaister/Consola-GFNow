@@ -1,0 +1,21 @@
+# Dependencias (se reinstalan con instalar.bat)
+node_modules/
+ayudante/.venv/
+__pycache__/
+*.pyc
+
+# Claves privadas: NUNCA se suben a git
+config/claves.json
+
+# Datos generados por la app (caché de carátulas, biblioteca, registros)
+datos/
+
+# Tus accesos directos, imágenes y capturas son personales
+accesos/*
+!accesos/LEEME.txt
+imagenes/*
+!imagenes/LEEME.txt
+capturas/**/*.png
+capturas/**/*.jpg
+capturas/**/*.jpeg
+capturas/**/*.webp
